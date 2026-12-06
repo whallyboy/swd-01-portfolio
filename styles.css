@@ -13,6 +13,8 @@
   --color-text: #172a26;
   --color-muted: #60716c;
   --color-accent: #087f68;
+  --color-accent-hover: #055a4b;
+  --color-focus: #055a4b;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -21,6 +23,20 @@
   --space-6: 2.5rem;
   --radius: 1rem;
   --max-width: 1100px;
+}
+
+/* Adapt the same design tokens for dark system color preferences. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #101916;
+    --color-surface: #1a2622;
+    --color-text: #edf5f1;
+    --color-muted: #b1c2bb;
+    --color-accent: #64d7b4;
+    --color-accent-hover: #91e8ca;
+    --color-focus: #64d7b4;
+  }
 }
 
 /* Set accessible text rendering and smooth in-page navigation. */
@@ -39,6 +55,24 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+/* Keep the skip link hidden until keyboard focus reaches it. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  transform: translateY(-200%);
+  border-radius: var(--radius);
+  color: var(--color-surface);
+  background: var(--color-text);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* Keep media within the viewport and preserve image proportions. */
@@ -78,12 +112,12 @@ a {
 }
 
 a:hover {
-  color: #055a4b;
+  color: var(--color-accent-hover);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #e1a72d;
+  outline: 3px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -152,7 +186,7 @@ header {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid rgb(23 42 38 / 8%);
-  background: rgb(255 255 255 / 94%);
+  background: var(--color-surface);
   box-shadow: 0 0.35rem 1.5rem rgb(23 42 38 / 6%);
   backdrop-filter: blur(12px);
 }
@@ -197,7 +231,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-hover);
 }
 
 /* Center the page content and prevent horizontal overflow. */
@@ -386,12 +420,17 @@ footer p {
 /* Respect visitors who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
+  }
+
+  #projects article:hover {
+    transform: none;
   }
 
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
